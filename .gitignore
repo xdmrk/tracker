@@ -1,0 +1,53 @@
+# Python
+#archivos compilados de Python (se regeneran solos)
+__pycache__/
+
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+#entorno virtual con todas las librerías instaladas (pesa cientos de MB).
+venv/ 
+
+#tus credenciales y secretos (¡nunca deben subirse!)
+env/
+ENV/
+.env
+
+
+
+#--------------------------------------------------------------#
+# Node
+#dependencias de Node (pesa mucho)
+node_modules/
+
+dist/
+build/
+
+
+
+#--------------------------------------------------------------#
+# IDE
+#configuración de tu editor
+.vscode/
+
+.idea/
+*.swp
+
+
+
+#--------------------------------------------------------------#
+# OS
+.DS_Store
+Thumbs.db
+
+
+
+#--------------------------------------------------------------#
+# Datos
+#bases de datos locales y logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
