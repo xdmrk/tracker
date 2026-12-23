@@ -81,10 +81,8 @@ Desarrollar una aplicación web full stack que permita a un usuario consolidar, 
 
 ## 5. Historias de usuario
 
-> Formato Scrum simplificado. Los criterios de aceptación se encuentran en la sección §8 y referencian el RF correspondiente.
-
 | ID | Título | Como | Quiero | Para | Prioridad |
-|---|---|---|---|---|---|
+|:---:|---|---|---|---|:---:|
 | HU-01 | Registro de usuario | usuario nuevo | registrarme en la plataforma | acceder a los servicios del sistema | Alta |
 | HU-02 | Inicio de sesión | usuario registrado | iniciar sesión con mi email y contraseña | acceder a mi portafolio | Alta |
 | HU-03 | Gestión de plataformas | usuario autenticado | registrar, editar y eliminar plataformas financieras | agrupar mis inversiones por origen | Alta |
@@ -100,7 +98,7 @@ Desarrollar una aplicación web full stack que permita a un usuario consolidar, 
 ## 6. Requisitos funcionales
 
 | ID | Descripción | Prioridad | HU origen |
-|---|---|---|---|
+|:---:|---|:---:|:---:|
 | RF-01 | El sistema debe permitir el registro de un usuario con nombre, email y contraseña. | Alta | HU-01 |
 | RF-02 | El sistema debe validar que el email sea único. | Alta | HU-01 |
 | RF-03 | El sistema debe validar que la contraseña tenga mínimo 8 caracteres. | Alta | HU-01 |
@@ -124,7 +122,7 @@ Desarrollar una aplicación web full stack que permita a un usuario consolidar, 
 ## 7. Requisitos no funcionales
 
 | ID | Categoría | Descripción | Métrica / criterio |
-|---|---|---|---|
+|:---:|---|---|---|
 | RNF-01 | Seguridad | Las contraseñas deben almacenarse en formato hash (bcrypt) y nunca en texto plano. | Verificable por inspección de BD |
 | RNF-02 | Seguridad | La autenticación debe implementarse con JWT con expiración. | Token expira en 30 min (configurable) |
 | RNF-03 | Seguridad | Las rutas protegidas deben validar el token y el rol del usuario. | 401 sin token, 403 sin permisos |
@@ -141,7 +139,7 @@ Desarrollar una aplicación web full stack que permita a un usuario consolidar, 
 ## 8. Criterios de aceptación
 
 | ID | RF/HU asociado | Condición verificable |
-|---|---|---|
+|:---:|:---:|---|
 | CA-01 | RF-01 | Al enviar nombre, email y contraseña válidos, el sistema crea el usuario y responde 201. |
 | CA-02 | RF-02 | Al intentar registrar un email ya existente, el sistema responde 400 con mensaje de error. |
 | CA-03 | RF-03 | Al enviar una contraseña de menos de 8 caracteres, el sistema responde 422. |
@@ -165,7 +163,7 @@ Desarrollar una aplicación web full stack que permita a un usuario consolidar, 
 ## 9. Reglas de negocio
 
 | ID | Regla | Implementación |
-|---|---|---|
+|:---:|---|---|
 | RN-01 | Un usuario solo puede ver y modificar sus propias plataformas, activos, operaciones y precios. | Filtro por `id_usuario` en todas las consultas. |
 | RN-02 | El email del usuario es único. | Constraint `UNIQUE` en BD + validación en servicio. |
 | RN-03 | La contraseña se almacena hasheada con bcrypt. | Passlib + bcrypt en el servicio de auth. |
